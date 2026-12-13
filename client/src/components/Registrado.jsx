@@ -3,7 +3,7 @@ import React, { Component } from 'react';
 export default class Registrado extends Component {
   render() {
     return (
-        <div className="curp-div">
+        <div className="curp-div confirmation-page">
             <div className="curp-container">
                 <div className="local-header exitoso">
                     <p className="text-local-header">¡Registro exitoso!</p>

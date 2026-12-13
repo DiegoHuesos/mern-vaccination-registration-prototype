@@ -139,3 +139,32 @@ ul{
     justify-content: space-around;
 }
 
+
+@media (max-width: 575px) {
+    .confirmation-page {
+        height: auto;
+        min-height: 100vh;
+        padding: 166px 12px 76px;
+    }
+
+    .confirmation-page .curp-container {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+    }
+
+    .confirmation-page .text-local-header {
+        margin: 0;
+    }
+
+    .confirmation-page .mensaje-exito {
+        display: block;
+        height: auto;
+        padding: 24px 20px;
+        overflow-wrap: anywhere;
+    }
+
+    .confirmation-page .mensaje-exito p {
+        margin: 0;
+    }
+}

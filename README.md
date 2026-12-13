@@ -6,9 +6,17 @@ I developed this as a Spring 2021 course project for **ADSI (Análisis y Diseño
 
 ## Demo
 
+### Web desktop
+
 | Identifier | Personal details | Confirmation |
 | --- | --- | --- |
 | ![Form for entering a fictional CURP](docs/screenshots/identifier.png) | ![Form for entering fictional personal details](docs/screenshots/details.png) | ![Prototype confirmation screen](docs/screenshots/confirmation.png) |
+
+### Web mobile
+
+| Identifier | Personal details | Confirmation |
+| --- | --- | --- |
+| ![Mobile form for entering a fictional CURP](docs/screenshots/identifier-mobile.png) | ![Mobile form for entering fictional personal details](docs/screenshots/details-mobile.png) | ![Mobile prototype confirmation screen](docs/screenshots/confirmation-mobile.png) |
 
 ## Run locally
 
