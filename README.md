@@ -1,6 +1,6 @@
 # MERN Vaccination Registration Prototype
 
-A Spanish-language prototype with three screens for entering a CURP, filling in personal details, and viewing a confirmation. Use fictional data. The demo runs without a database, saves no registrations, and sends no emails.
+A Spanish-language prototype with three screens for entering a CURP, filling in personal details, and viewing a confirmation. Use fictional data. The registration flow is a frontend simulation. The forms make no backend requests, and the prototype has no database, stores no registrations, and sends no emails.
 
 I developed this as a Spring 2021 course project for **ADSI (Análisis y Diseño de Sistemas de Información)** at **ITAM**, taught by **Professor Paulina Bustos Arellano**.
 
@@ -63,14 +63,58 @@ Open `http://localhost:5000`. Both modes work with the default OpenSSL settings 
 
 All three screens and a reload of the confirmation page were verified in Edge in both modes.
 
+## URLs and HTTP methods
+
+Both modes expose the same screen paths. Direct visits and reloads use HTTP `GET`.
+
+| Screen | Vite development | Express production | HTTP method |
+| --- | --- | --- | --- |
+| Enter CURP | [127.0.0.1:5173/](http://127.0.0.1:5173/) | [localhost:5000/](http://localhost:5000/) | `GET` |
+| Personal details | [127.0.0.1:5173/datos](http://127.0.0.1:5173/datos) | [localhost:5000/datos](http://localhost:5000/datos) | `GET` |
+| Confirmation | [127.0.0.1:5173/registrado](http://127.0.0.1:5173/registrado) | [localhost:5000/registrado](http://localhost:5000/registrado) | `GET` |
+
+**Confirmar CURP** and **Registrar** cancel the browser's normal form submission and use React Router to move to the next screen. Neither button sends a `GET` or `POST` request. There are no registration API endpoints, and opening the confirmation URL directly shows the same simulated success screen. The [CURP lookup link](https://www.gob.mx/curp/) opens the external government site in a new tab using `GET`.
+
+## Architecture and technologies
+
+```mermaid
+flowchart LR
+    subgraph Browser
+        UI["React UI + Bootstrap CSS"]
+        Router["React Router: /, /datos, /registrado"]
+        UI -->|Form submit handled locally| Router
+        Router -->|Renders next screen| UI
+    end
+
+    subgraph Development
+        Vite["Vite dev server on Node.js :5173"]
+    end
+
+    subgraph Production
+        Build["Vite build"]
+        Dist["client/dist"]
+        Express["Express on Node.js :5000"]
+        Build -->|Generates HTML, JS, and CSS| Dist
+        Dist -->|Static files and index.html| Express
+    end
+
+    Vite -->|Serves frontend files and live updates| UI
+    Express -->|Serves the built frontend| UI
+```
+
+- **React** renders the UI in the browser. **React Router** selects the screen and updates the URL during the form flow.
+- **Bootstrap** supplies the form, button, and layout styles. The project adds its own styles for the header, footer, and screen layouts.
+- **Vite** runs the development server and builds the frontend for production. The development server can run on its own.
+- **Express** runs on **Node.js** and serves the Vite build in production. It returns the same React entry page for all three screen paths so direct links and reloads work.
+
+MERN stands for MongoDB, Express, React, and Node.js. MongoDB is absent from this prototype.
+
 ## Project structure
 
 - `client/` contains the React and React Router frontend, styled with Bootstrap and built with Vite. The three screens are in `client/src/components/`.
 - `server.js` starts the Express server and serves the built frontend when `NODE_ENV=production`.
 - `client/public/` contains the shared stylesheet and image assets.
 - `docs/screenshots/` contains the demo screenshots.
-
-MERN stands for MongoDB, Express, React, and Node.js. In the current prototype, React renders the forms, React Router handles navigation, Vite builds and serves the development frontend, and Express on Node.js serves the production build.
 
 ## What I learned
 
