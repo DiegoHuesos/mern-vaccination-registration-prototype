@@ -37,8 +37,9 @@ Open `http://localhost:5000`. Both modes run on Node.js 24 with the default Open
 
 ## Project structure
 
-- `client/` contains the React, React Router, and Bootstrap frontend, built with Vite. The three screens are in `client/src/components/`.
+- `client/` contains the React and React Router frontend, built with Vite. The three screens are in `client/src/components/`.
 - `server.js` starts the Express server and serves the built frontend when `NODE_ENV=production`.
-- `routes/`, `models/`, and `config/db.js` contain the backend routes, Mongoose models, and MongoDB connection code.
+- `client/public/` contains the shared stylesheet and image assets.
+- `docs/screenshots/` contains the demo screenshots.
 
-MERN stands for MongoDB, Express, React, and Node.js. The demo uses React for the forms. Vite serves them in development, and Express can serve the built files. The MongoDB connection and form submissions are disabled in the current code, so the demo runs without a database. The confirmation is a UI screen. The demo saves no registration and sends no confirmation email.
+MERN stands for MongoDB, Express, React, and Node.js. The current prototype uses React for the forms and Express on Node.js to serve the production build. It needs no database. The confirmation is a UI screen. The demo saves no registration and sends no confirmation email.

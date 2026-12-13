@@ -1,29 +1,9 @@
-import React, { Component } from 'react';
-
-export default class CreateUser extends Component {
-  constructor(props) {
-    super(props);
-
-    this.onChangeUsername = this.onChangeUsername.bind(this);
-    this.onSubmit = this.onSubmit.bind(this);
-
-    this.state = {
-      username: ''
-    }
-  }
-
-  onChangeUsername(e) {
-    this.setState({
-      username: e.target.value
-    })
-  }
-
-  onSubmit(event) {
+export default function CurpForm({ history }) {
+  function handleSubmit(event) {
     event.preventDefault();
-    this.props.history.push("/datos");
+    history.push("/datos");
   }
 
-  render() {
     return (
         <div className="curp-div">
             <div className="curp-container">
@@ -32,13 +12,11 @@ export default class CreateUser extends Component {
                 </div>
 
                 <div className="local-body">
-                    <form className="curp-form" onSubmit={this.onSubmit}>
-                        <div className="form-group"> 
+                    <form className="curp-form" onSubmit={handleSubmit}>
+                        <div className="form-group">
                             <input  type="text" placeholder="Introducir CURP"
                                 required
                                 className="form-control"
-                                value={this.state.username}
-                                onChange={this.onChangeUsername}
                             />
                         </div>
                         <div className="form-group">
@@ -51,6 +29,5 @@ export default class CreateUser extends Component {
                 </div>
             </div>
         </div>
-    )
-  }
+  );
 }

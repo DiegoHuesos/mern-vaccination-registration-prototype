@@ -1,32 +1,19 @@
-require("dotenv").config({ path: "./config.env" });
-const path = require('path');
+const path = require("node:path");
 const express = require("express");
-const connectDB = require("./config/db");
-const postRoutes = require("./routes/postRoutes");
-const cors = require('cors');
-
-//connectDB();
 
 const app = express();
+const port = process.env.PORT || 5000;
+const clientDirectory = path.join(__dirname, "client", "dist");
 
-app.use(express.json());
+app.disable("x-powered-by");
 
-
-const usersRouter = require('./routes/users');
-app.use('/users', usersRouter);
-app.use(cors());
-
-if(process.env.NODE_ENV === "production"){
-    app.use(express.static(path.join(__dirname, 'client/dist')));
-
-    app.get('*', (req, res) => {
-        res.sendFile(path.join(__dirname, 'client', 'dist', 'index.html'));
-    });
+if (process.env.NODE_ENV === "production") {
+  app.use(express.static(clientDirectory));
+  app.get(["/", "/datos", "/registrado"], (_req, res) => {
+    res.sendFile(path.join(clientDirectory, "index.html"));
+  });
 } else {
-    app.get('/', (req, res) =>{
-        res.send("API Running");
-    });
+  app.get("/", (_req, res) => res.send("API Running"));
 }
 
-const PORT = process.env.PORT;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(port, () => console.log(`Server running on port ${port}`));

@@ -1,24 +1,15 @@
 {
   "name": "vaccination_registration_system",
   "version": "1.0.0",
-  "description": "",
+  "description": "Express server for the vaccination registration prototype",
   "main": "server.js",
   "scripts": {
-    "start": "nodemon server.js",
-    "heroku-postbuild": "NPM_CONFIG_PRODUCTION=false npm install --prefix client && npm run build --prefix client"
+    "start": "node server.js",
+    "heroku-postbuild": "npm ci --prefix client --include=dev && npm run build --prefix client"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "dependencies": {
-    "axios": "^0.21.1",
-    "bootstrap": "^5.0.0",
-    "cors": "^2.8.5",
-    "dotenv": "^8.2.0",
-    "express": "^4.17.1",
-    "mongoose": "^5.11.14"
+    "express": "^4.17.1"
   },
-  "devDependencies": {
-    "nodemon": "^2.0.7"
-  }
+  "private": true
 }
