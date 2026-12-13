@@ -16,7 +16,7 @@ I developed this as a Spring 2021 course project for **ADSI (Análisis y Diseño
 
 | Identifier | Personal details | Confirmation |
 | --- | --- | --- |
-| ![Mobile form for entering a fictional CURP](docs/screenshots/identifier-mobile.png) | ![Mobile form for entering fictional personal details](docs/screenshots/details-mobile.png) | ![Mobile prototype confirmation screen](docs/screenshots/confirmation-mobile.png) |
+| ![Mobile form for entering a fictional CURP](docs/screenshots/mobile-identifier.png) | ![Mobile form for entering fictional personal details](docs/screenshots/mobile-details.png) | ![Mobile prototype confirmation screen](docs/screenshots/mobile-confirmation.png) |
 
 ## Run locally
 
