@@ -45,7 +45,7 @@ export default class CreateUser extends Component {
                             <input type="submit" value="Confirmar CURP" className="btn btn-primary"/>
                         </div>
                         <div>
-                            <a target='_blank' rel="noreferrer" href="https://www.gob.mx/curp/">¿No conoces tu CRUP?</a>
+                            <a target='_blank' rel="noopener noreferrer" href="https://www.gob.mx/curp/">¿No conoces tu CURP?</a>
                         </div>
                     </form>
                 </div>
