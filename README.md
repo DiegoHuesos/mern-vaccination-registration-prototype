@@ -57,7 +57,7 @@ All three screens and a reload of the confirmation page were verified in Edge in
 
 ## Project structure
 
-- `client/` contains the React and React Router frontend, built with Vite. The three screens are in `client/src/components/`.
+- `client/` contains the React and React Router frontend, styled with Bootstrap and built with Vite. The three screens are in `client/src/components/`.
 - `server.js` starts the Express server and serves the built frontend when `NODE_ENV=production`.
 - `client/public/` contains the shared stylesheet and image assets.
 - `docs/screenshots/` contains the demo screenshots.
