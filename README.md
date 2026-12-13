@@ -14,6 +14,11 @@ I developed this as a Spring 2021 course project for **ADSI (Análisis y Diseño
 
 Use Node.js 24 and npm. Run the commands below from the repository root.
 
+- Use `npm start --prefix client` to try the prototype or edit it locally. It starts Vite's development server and updates the page as you make changes.
+- Use `npm run build --prefix client` to prepare the production files in `client/dist`. The build command exits when the files are ready. Start Express in production mode to open that build in a browser.
+
+Both commands use `--prefix client` to run scripts from `client/package.json`.
+
 ### Start the development server
 
 Install the frontend dependencies and start Vite.
