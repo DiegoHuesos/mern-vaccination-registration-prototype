@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import axios from 'axios';
 
 export default class CreateUser extends Component {
   constructor(props) {
@@ -19,23 +18,9 @@ export default class CreateUser extends Component {
     })
   }
 
-  onSubmit(e) {
-    e.preventDefault();
-
-    const user = {
-      username: this.state.username
-    }
-
-    console.log(user);
-    const PORT = process.env.PORT || 5000;
-    //axios.post('http://localhost:'+PORT+'/users/add', user)
-      //.then(res => console.log(res.data));
-
-    this.setState({
-      username: ''
-    })
-
-    window.location = '/Datos';
+  onSubmit(event) {
+    event.preventDefault();
+    this.props.history.push("/datos");
   }
 
   render() {
